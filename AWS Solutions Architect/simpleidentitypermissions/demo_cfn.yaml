@@ -1,0 +1,58 @@
+AWSTemplateFormatVersion: "2010-09-09"
+
+Description: >
+  This template implements an IAM user 'Sally'
+  An S3 bucket for cat pictures
+  An S3 bucket for other animals
+  And permissions appropriate for Sally.
+
+Parameters:
+  SallyPassword:
+    NoEcho: true
+    Description: >
+      Password for IAM user Sally. Must meet your account's IAM password policy.
+      AWS default requires 8+ characters including a mix of uppercase, lowercase,
+      numbers, and special characters.
+    Type: String
+    ConstraintDescription: >
+      Must be at least 8 characters. Your account password policy may impose
+      additional requirements.
+
+Resources:
+  CatPics:
+    Type: AWS::S3::Bucket
+  AnimalPics:
+    Type: AWS::S3::Bucket
+  Sally:
+    Type: AWS::IAM::User
+    Properties:
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/IAMUserChangePassword
+      LoginProfile:
+        Password: !Ref SallyPassword
+        PasswordResetRequired: true
+  AllowAllS3ExceptCatsPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: Allow access to all S3 buckets, except catpics
+      ManagedPolicyName: AllowAllS3ExceptCats
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: 's3:*'
+            Resource: '*'
+          - Effect: Deny
+            Action: 's3:*'
+            Resource: [ !GetAtt CatPics.Arn, !Join ['', [!GetAtt CatPics.Arn, '/*']]]
+
+Outputs:
+  CatPicsBucketName:
+    Description: Bucket name for cat pictures (the best animal!)
+    Value: !Ref CatPics
+  AnimalPicsBucketName:
+    Description: Bucket name for animal pictures (the almost best animals!)
+    Value: !Ref AnimalPics
+  SallyUserName:
+    Description: IAM Username for Sally
+    Value: !Ref Sally

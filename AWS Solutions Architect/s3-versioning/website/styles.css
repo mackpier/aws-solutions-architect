@@ -1,0 +1,302 @@
+/* ============================================================
+   THEME VARIABLES - edit these to restyle the whole site
+   ============================================================ */
+:root {
+    /* Brand colours - Aussie green and gold */
+    --color-primary: #006747;        /* Wattle green (deep) */
+    --color-primary-dark: #004d35;   /* Darker green for hover */
+    --color-accent: #FFB81C;         /* Wattle gold */
+    --color-accent-dark: #e0a000;    /* Darker gold */
+
+    /* Neutrals */
+    --color-text: #1a1a1a;
+    --color-text-muted: #555;
+    --color-text-subtle: #888;
+    --color-bg: #fafaf6;             /* Warm off-white */
+    --color-card: #ffffff;
+    --color-border: #e6e4dc;
+    --color-image-bg: #f0efe7;
+
+    /* Typography */
+    --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    /* Layout */
+    --max-width: 1200px;
+    --radius: 8px;
+    --radius-sm: 6px;
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-stack);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.5;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+    background: var(--color-card);
+    border-bottom: 3px solid var(--color-accent);
+    padding: 1.5rem 2rem;
+}
+
+.header-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--color-accent-dark);
+}
+
+nav a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 0.95rem;
+}
+
+nav a:hover {
+    color: var(--color-primary);
+}
+
+nav a.nav-active {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* ============================================================
+   HERO (homepage)
+   ============================================================ */
+.hero {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+    color: var(--color-primary);
+}
+
+.hero p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+}
+
+.hero-cta {
+    display: inline-block;
+    background: var(--color-primary);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.75rem 1.75rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.hero-cta:hover {
+    background: var(--color-primary-dark);
+}
+
+/* ============================================================
+   PRODUCT OF THE WEEK
+   ============================================================ */
+.potw {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.potw h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+    color: var(--color-primary);
+}
+
+.potw .potw-subtitle {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+}
+
+.potw-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.potw-image {
+    background: var(--color-image-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.potw-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.potw-info {
+    padding: 1.5rem;
+}
+
+.potw-badge {
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+}
+
+.potw-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.potw-desc {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+}
+
+.potw-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* ============================================================
+   ERROR PAGE
+   ============================================================ */
+.error-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+}
+
+.error-container {
+    max-width: 560px;
+    text-align: center;
+}
+
+.error-code {
+    font-size: 6rem;
+    font-weight: 800;
+    color: var(--color-accent-dark);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.error-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+}
+
+.error-message {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+}
+
+.error-message em {
+    font-style: italic;
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.home-link {
+    display: inline-block;
+    background: var(--color-primary);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.75rem 1.75rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.home-link:hover {
+    background: var(--color-primary-dark);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+    max-width: var(--max-width);
+    width: 100%;
+    margin: 2rem auto 0;
+    padding: 2rem;
+    text-align: center;
+    color: var(--color-text-subtle);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--color-border);
+}
+
+footer a {
+    color: var(--color-text-subtle);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+}
+
+footer a:hover {
+    color: var(--color-primary);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+    .hero h1 { font-size: 1.75rem; }
+    .potw h1 { font-size: 1.5rem; }
+    .error-code { font-size: 4.5rem; }
+    .error-title { font-size: 1.4rem; }
+    nav a { margin-left: 1rem; font-size: 0.85rem; }
+}
